@@ -1,0 +1,220 @@
+<!-- order.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Place Your Order — Kavin</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="order.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="order-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">&#9729; Kavin</a>
+    <ul class="nav-links">
+      <li><a href="index.html#menu">Menu</a></li>
+      <li><a href="index.html#features">Why Us</a></li>
+    </ul>
+    <a href="index.html" class="btn btn-ghost nav-cta">&larr; Back to Menu</a>
+  </nav>
+
+  <!-- PAGE HEADING -->
+  <div class="order-hero">
+    <p class="section-tag">Fresh &amp; Fast</p>
+    <h1>Place Your <em>Order</em></h1>
+    <p>Pick your dishes, fill in your details, and we'll deliver to your door.</p>
+  </div>
+
+  <!-- TWO-COLUMN LAYOUT -->
+  <div class="order-layout">
+
+    <!-- ===== LEFT COLUMN ===== -->
+    <div class="order-left">
+
+      <!-- STEP 1: Your Details -->
+      <div class="form-card">
+        <div class="step-header">
+          <span class="step-badge">1</span>
+          <h2>Your Details</h2>
+        </div>
+
+        <div class="field-row two-col">
+          <div class="field-group">
+            <label for="cust-name">Full Name <span class="req">*</span></label>
+            <input type="text" id="cust-name" placeholder="e.g. Rahul Sharma" autocomplete="name" />
+          </div>
+          <div class="field-group">
+            <label for="cust-phone">Phone Number <span class="req">*</span></label>
+            <div class="phone-wrap">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" id="cust-phone" placeholder="98765 43210" maxlength="10" autocomplete="tel" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="cust-address">Delivery Address <span class="req">*</span></label>
+          <textarea id="cust-address" rows="3" placeholder="Flat / House No., Street, Area, City, PIN"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="special-req">Special Requests <span class="opt">(optional)</span></label>
+          <textarea id="special-req" rows="2" placeholder="e.g. Extra spicy, no onions, call before delivery…"></textarea>
+        </div>
+      </div>
+
+      <!-- STEP 2: Choose Items -->
+      <div class="form-card">
+        <div class="step-header">
+          <span class="step-badge">2</span>
+          <h2>Choose Items</h2>
+        </div>
+
+        <div class="menu-grid">
+
+          <div class="menu-tile" data-name="Fried Modak" data-price="99" data-emoji="🟤">
+            <div class="tile-img-wrap">
+              <img src="images/fried-modak.jpg" alt="Fried Modak" />
+            </div>
+            <div class="tile-body">
+              <span class="tile-name">Fried Modak</span>
+              <span class="tile-price">&#8377;99</span>
+            </div>
+            <button class="tile-add-btn" onclick="addToCart(this)">+ Add</button>
+          </div>
+
+          <div class="menu-tile" data-name="Donut" data-price="79" data-emoji="🍩">
+            <div class="tile-img-wrap">
+              <img src="images/donut.jpg" alt="Donut" />
+            </div>
+            <div class="tile-body">
+              <span class="tile-name">Donut</span>
+              <span class="tile-price">&#8377;79</span>
+            </div>
+            <button class="tile-add-btn" onclick="addToCart(this)">+ Add</button>
+          </div>
+
+          <div class="menu-tile" data-name="Ukdicha Modak" data-price="89" data-emoji="🙏">
+            <div class="tile-img-wrap">
+              <img src="images/ukdicha-modak.jpg" alt="Ukdicha Modak" />
+            </div>
+            <div class="tile-body">
+              <span class="tile-name">Ukdicha Modak</span>
+              <span class="tile-price">&#8377;89</span>
+            </div>
+            <button class="tile-add-btn" onclick="addToCart(this)">+ Add</button>
+          </div>
+
+          <div class="menu-tile" data-name="Special Sandwich" data-price="129" data-emoji="🥪">
+            <div class="tile-img-wrap">
+              <img src="images/special-sandwich.jpg" alt="Special Sandwich" />
+            </div>
+            <div class="tile-body">
+              <span class="tile-name">Special Sandwich</span>
+              <span class="tile-price">&#8377;129</span>
+            </div>
+            <button class="tile-add-btn" onclick="addToCart(this)">+ Add</button>
+          </div>
+
+          <div class="menu-tile" data-name="White Sauce Pasta" data-price="149" data-emoji="🍝">
+            <div class="tile-img-wrap">
+              <img src="images/white-sauce-pasta.jpg" alt="White Sauce Pasta" />
+            </div>
+            <div class="tile-body">
+              <span class="tile-name">White Sauce Pasta</span>
+              <span class="tile-price">&#8377;149</span>
+            </div>
+            <button class="tile-add-btn" onclick="addToCart(this)">+ Add</button>
+          </div>
+
+          <div class="menu-tile" data-name="Healthy Salad" data-price="119" data-emoji="🥗">
+            <div class="tile-img-wrap">
+              <img src="images/healthy-salad.jpg" alt="Healthy Salad" />
+            </div>
+            <div class="tile-body">
+              <span class="tile-name">Healthy Salad</span>
+              <span class="tile-price">&#8377;119</span>
+            </div>
+            <button class="tile-add-btn" onclick="addToCart(this)">+ Add</button>
+          </div>
+
+          <div class="menu-tile" data-name="Veg Clear Soup" data-price="99" data-emoji="🥦">
+            <div class="tile-img-wrap">
+              <img src="images/veg-clear-soup.jpg" alt="Veg Clear Soup" />
+            </div>
+            <div class="tile-body">
+              <span class="tile-name">Veg Clear Soup</span>
+              <span class="tile-price">&#8377;99</span>
+            </div>
+            <button class="tile-add-btn" onclick="addToCart(this)">+ Add</button>
+          </div>
+
+        </div><!-- /menu-grid -->
+      </div><!-- /form-card -->
+
+    </div><!-- /order-left -->
+
+    <!-- ===== RIGHT COLUMN: Your Order ===== -->
+    <div class="order-right">
+      <div class="summary-card">
+        <h2 class="summary-title">&#128722; Your Order</h2>
+
+        <!-- Empty state -->
+        <div id="empty-cart">
+          <div class="empty-icon">&#127869;&#65039;</div>
+          <p class="empty-text">No items yet.<br/>Click <strong>+ Add</strong> on any dish!</p>
+        </div>
+
+        <!-- Cart items -->
+        <ul id="cart-list"></ul>
+
+        <!-- Totals — hidden until cart has items -->
+        <div id="cart-totals" style="display:none;">
+          <div class="totals-line">
+            <span>Subtotal</span>
+            <span id="subtotal">&#8377;0</span>
+          </div>
+          <div class="totals-line">
+            <span>Delivery</span>
+            <span class="free-label">FREE</span>
+          </div>
+          <div class="totals-divider"></div>
+          <div class="totals-line total-line">
+            <span>Total</span>
+            <span id="grand-total">&#8377;0</span>
+          </div>
+        </div>
+
+        <!-- Place Order button -->
+        <button
+          class="btn btn-primary place-btn"
+          id="place-order-btn"
+          onclick="placeOrder()"
+          disabled
+        >
+          &#128693; Place Order
+        </button>
+
+        <p class="summary-note">We'll call you to confirm before dispatching.</p>
+      </div>
+    </div>
+
+  </div><!-- /order-layout -->
+
+  <!-- SUCCESS OVERLAY -->
+  <div id="success-overlay" style="display:none;">
+    <div class="success-box">
+      <div class="success-emoji">&#127881;</div>
+      <h2>Order Placed!</h2>
+      <p id="success-msg"></p>
+      <div id="success-details" class="success-details"></div>
+      <a href="index.html" class="btn btn-primary success-home-btn">&larr; Back to Home</a>
+    </div>
+  </div>
+
+  <script src="order.js"></script>
+</body>
+</html>
